@@ -106,20 +106,22 @@ def encode(data):
 
 
 def main():
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        names = os.listdir("/input")
+        names = os.listdir(in_dir)
     except OSError:
         names = []
     if names:
         name = names[0]
-        with open("/input/" + name, "rb") as fh:
+        with open(os.path.join(in_dir, name), "rb") as fh:
             data = fh.read().rstrip(b"\r\n")
         out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
         try:
-            fh = open("/output/" + out_name, "wb")
+            fh = open(os.path.join(out_dir, out_name), "wb")
         except OSError:
-            os.makedirs("/output", exist_ok=True)
-            fh = open("/output/" + out_name, "wb")
+            os.makedirs(out_dir, exist_ok=True)
+            fh = open(os.path.join(out_dir, out_name), "wb")
         with fh:
             fh.write(encode(data) + b"\n")
     else:
